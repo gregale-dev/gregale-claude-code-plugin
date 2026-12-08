@@ -1,6 +1,6 @@
 {
   "name": "gregale",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Deploy, diagnose and roll back APIs, background jobs and Postgres on Gregale from Claude Code, through Gregale's hosted MCP server.",
   "author": {
     "name": "Gregale",
