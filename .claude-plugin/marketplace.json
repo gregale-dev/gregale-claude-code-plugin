@@ -12,7 +12,7 @@
       "name": "gregale",
       "source": "./",
       "description": "Deploy, diagnose and roll back APIs, background jobs and Postgres on Gregale through Gregale's hosted MCP server.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "category": "deployment"
     }
   ]

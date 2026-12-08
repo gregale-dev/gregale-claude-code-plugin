@@ -30,6 +30,41 @@ claude mcp add --transport http gregale https://api.gregale.dev/mcp
 The skills can also deploy with the `gregale` CLI; install it and log in (or set
 `GREGALE_TOKEN`): https://gregale.dev/docs/install
 
+## What the MCP server's tools can do
+
+Gregale's hosted MCP server has read-only tools and tools that change your
+Gregale account. A connection gets only what you choose on the OAuth consent
+screen: "Inspect only" gives read-only tools (apps, deployments, logs, metrics,
+health, errors, docs). "Deploy and manage apps" adds the tools below, limited to
+the toolsets and apps you pick there.
+
+With deploy access, the tools can:
+
+- **Publish:** deploy code, container images and Git sources; promote a
+  deployment to live traffic; roll out services and workers; promote one
+  environment to another; publish workflows and hosted tools.
+- **Delete:** delete rows from a Data API table; delete edge rules; remove custom
+  domains, crons and preview environments; roll back or undo a release; abort a
+  rollout; turn off a feature flag; cancel provisioning, jobs and command runs.
+- **Send:** send a test message to a notification channel (such as Slack, email
+  or a webhook); replay failed events so the app's code runs again on them; run
+  a one-off command in an app; send a test request to a deployment to verify it.
+- **Pay:** create managed PostgreSQL databases, storage buckets and custom
+  domains, and change scaling, which can add usage charges to your Gregale bill;
+  assign plans and monthly spend caps to your apps' API consumers.
+- **Change access:** create or revoke API consumer keys; change edge rules and
+  switch attack mode on or off, which changes who can reach an app; ask you for
+  a secret value on a Gregale page (the agent never sees the value).
+
+How changes stay under your control:
+
+- Each change is reviewed as a plan first and applied with that plan's ID. A new
+  deployment serves no traffic until it is promoted.
+- Deletes, revoking access, plans and spend caps, and other risky changes can
+  require your approval on a Gregale review page before they apply.
+- The `deploy` skill asks you before rolling back production, deleting apps or
+  changing environment variables.
+
 ## Data the plugin sends
 
 The plugin runs no code on your machine. It points Claude Code at Gregale's
