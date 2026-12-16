@@ -9,55 +9,30 @@ server and provides two skills.
 - **Diagnose** uses health checks, error groups, logs and request timelines
   to explain a failure or a change in latency. It starts with read-only checks.
 
-## Install the plugin
-
-[Open Gregale in the Claude directory](https://claude.ai/plugins/id/aabb57ff-2d04-464a-8bb4-dc628bb4d365%40anthropic-plugin-directory?via=directory)
-and select **Add**. Or, in Claude Code 2.1.275 or later, run this command
-once in your session.
-
-```text
-/plugin install gregale --marketplace gregale-dev/gregale-claude-code-plugin
-```
-
-Choose one installation method. The hosted plugin works without the Gregale
-CLI. If the commands do not appear, run `/reload-plugins` or restart Claude
-Code. If you already use the older CLI-based plugin, check the Installed
-tab in `/plugin` and disable the older copy before enabling the hosted one.
-Keep any CLI setup you use for other tasks.
-
 ## Connect your account
 
-Open `/mcp` in Claude Code, select Gregale and sign in through your browser.
-OAuth lets you choose which apps Claude can reach and what it can do. Start
-with **Inspect only** for a single app. For request timelines, grant
+Choose Gregale in the Claude plugin directory and select **Add**. If you
+use the older CLI-based plugin, disable that copy first. The hosted plugin
+works without the Gregale CLI.
+
+Select Gregale in Claude Code's MCP menu and sign in through your browser.
+Start with **Inspect only** for a single app. For request timelines, grant
 diagnostic access to that app. The **Diagnose and recover** toolset adds
 latency and regression tools. Selecting a toolset does not grant extra
 permissions. You can revoke the connection in Gregale.
 
 ## Try a read-only check
 
-Replace `my-api` with an app you can inspect. Include the project and
-environment if the name is ambiguous.
+Ask Claude which release is serving your app and whether it is healthy.
+Include the project and environment if the name is ambiguous. A staged
+release with zero traffic is separate from the release serving users.
 
-```text
-/gregale:diagnose Which release is serving my-api? Check its health without changing anything.
-```
+If you have no app yet, ask Claude to review your local project's startup
+settings and port without running code, uploading files or deploying.
 
-Expect the serving release and its health, or an explanation of which
-evidence is missing. A staged release at 0% traffic is separate from the
-one serving users.
-
-If you have no app yet, open a project in Claude Code and ask for a local
-review first.
-
-```text
-/gregale:deploy Review this project's start command and port locally. Do not upload files or deploy.
-```
-
-When you are ready to deploy, choose **Deploy and manage apps** in Gregale
-and review the target and files before approving any upload. A first
-deployment can serve immediately. [Follow the FastAPI walkthrough](https://gregale.dev/integrations/claude-code)
-to try a staged update and verify its response before moving traffic.
+Choose **Deploy and manage apps** when you are ready to make changes.
+Review the target and files before approving an upload. A first deployment
+can serve immediately.
 
 ## What the MCP server's tools can do
 
@@ -91,10 +66,10 @@ variables.
 ## What data is shared
 
 The plugin contains two sets of instructions and a connection to
-[Gregale's hosted MCP server](https://api.gregale.dev/mcp). It bundles no
-local executable. When Claude calls a tool, it sends the arguments to
-Gregale over HTTPS. These can include app names, release identifiers,
-request filters and source files you authorize for deployment.
+Gregale's hosted MCP server. It bundles no local executable. When Claude
+calls a tool, it sends the arguments to Gregale over HTTPS. These can include
+app names, release identifiers, request filters and source files you
+authorize for deployment.
 
 Gregale returns results to your Claude session. Results can include logs,
 error messages, deployment details and a sample of an app response. Use a
@@ -103,10 +78,9 @@ Deployed code can read secrets made available to the app.
 An action you request, such as a test notification, can send data to a
 destination you configured.
 
-[Gregale privacy policy](https://gregale.dev/privacy) ·
-[Deployment guide](https://gregale.dev/articles/claude-code-deploy-production-safely) ·
-[Production approvals](https://gregale.dev/articles/ai-agent-production-approval)
+The plugin manifest links to the Gregale privacy policy. The plugin
+homepage shows how to verify a staged release before moving traffic.
 
 ## License
 
-[Apache License 2.0](./LICENSE)
+Apache License 2.0. See the LICENSE file for details.
