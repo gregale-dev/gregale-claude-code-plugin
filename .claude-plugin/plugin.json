@@ -1,12 +1,12 @@
 {
   "name": "gregale",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Deploy, diagnose and roll back APIs, background jobs and Postgres on Gregale from Claude Code, through Gregale's hosted MCP server.",
   "author": {
     "name": "Gregale",
     "url": "https://gregale.dev"
   },
-  "homepage": "https://gregale.dev/docs/agents",
+  "homepage": "https://gregale.dev/integrations/claude-code",
   "repository": "https://github.com/gregale-dev/gregale-claude-code-plugin",
   "license": "Apache-2.0",
   "privacyPolicyUrl": "https://gregale.dev/privacy",
