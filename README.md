@@ -9,20 +9,55 @@ server and provides two skills.
 - **Diagnose** uses health checks, error groups, logs and request timelines
   to explain a failure or a change in latency. It starts with read-only checks.
 
-For example, ask “Why did the checkout API start returning errors after
-the last release?” or “Show me what would change if I deployed this project
-to staging. Wait for my approval.”
+## Install the plugin
+
+[Open Gregale in the Claude directory](https://claude.ai/plugins/id/aabb57ff-2d04-464a-8bb4-dc628bb4d365%40anthropic-plugin-directory?via=directory)
+and select **Add**. Or, in Claude Code 2.1.275 or later, run this command
+once in your session.
+
+```text
+/plugin install gregale --marketplace gregale-dev/gregale-claude-code-plugin
+```
+
+Choose one installation method. The hosted plugin works without the Gregale
+CLI. If the commands do not appear, run `/reload-plugins` or restart Claude
+Code. If you already use the older CLI-based plugin, check the Installed
+tab in `/plugin` and disable the older copy before enabling the hosted one.
+Keep any CLI setup you use for other tasks.
 
 ## Connect your account
 
-Sign in to Gregale in your browser when Claude asks to connect. OAuth lets
-you choose which apps Claude can reach and which tools it can use. Start
-with **Inspect only** to read app status, deployments, metrics, logs,
-errors and documentation. Choose **Deploy and manage apps** for changes.
-For request timelines, allow diagnostic access for the specific app.
-The **Diagnose and recover** toolset adds latency and regression tools.
-Selecting a toolset does not grant extra permissions. You can revoke the
-connection in Gregale.
+Open `/mcp` in Claude Code, select Gregale and sign in through your browser.
+OAuth lets you choose which apps Claude can reach and what it can do. Start
+with **Inspect only** for a single app. For request timelines, grant
+diagnostic access to that app. The **Diagnose and recover** toolset adds
+latency and regression tools. Selecting a toolset does not grant extra
+permissions. You can revoke the connection in Gregale.
+
+## Try a read-only check
+
+Replace `my-api` with an app you can inspect. Include the project and
+environment if the name is ambiguous.
+
+```text
+/gregale:diagnose Which release is serving my-api? Check its health without changing anything.
+```
+
+Expect the serving release and its health, or an explanation of which
+evidence is missing. A staged release at 0% traffic is separate from the
+one serving users.
+
+If you have no app yet, open a project in Claude Code and ask for a local
+review first.
+
+```text
+/gregale:deploy Review this project's start command and port locally. Do not upload files or deploy.
+```
+
+When you are ready to deploy, choose **Deploy and manage apps** in Gregale
+and review the target and files before approving any upload. A first
+deployment can serve immediately. [Follow the FastAPI walkthrough](https://gregale.dev/integrations/claude-code)
+to try a staged update and verify its response before moving traffic.
 
 ## What the MCP server's tools can do
 
